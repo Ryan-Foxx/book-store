@@ -17,5 +17,5 @@ ENV NODE_ENV=production
 RUN npm ci --only=production && npm cache clean --force
 COPY . .
 RUN npm run build
-EXPOSE 3000
-CMD ["sh", "-c", "npm", "run", "start"]
+EXPOSE 5173
+CMD ["sh", "-c", "npm run start"]

@@ -271,8 +271,8 @@ EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", False)
 DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", "noreply@example.com")
 
 # CORS settings for frontend access
-# Environment variable format: "http://localhost:3000,https://mydomain.com,https://www.mydomain.com"
-CORS_ALLOWED_ORIGINS_STRING = env.str("CORS_ALLOWED_ORIGINS", default="http://localhost:3000,http://127.0.0.1:3000")
+# Environment variable format: "http://localhost:5173,https://mydomain.com,https://www.mydomain.com"
+CORS_ALLOWED_ORIGINS_STRING = env.str("CORS_ALLOWED_ORIGINS", default="http://localhost:5173,http://127.0.0.1:5173")
 CORS_ALLOWED_ORIGINS = [origin.strip() for origin in CORS_ALLOWED_ORIGINS_STRING.split(",") if origin.strip()]
 
 # Allow all origins during development (you can restrict this in production)

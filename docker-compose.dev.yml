@@ -27,7 +27,7 @@ services:
     container_name: backend-dev
     restart: unless-stopped
     env_file:
-      - .env.backend.dev
+      - ./envs/.env.backend.dev
     environment:
       DATABASE_URL: ${DATABASE_URL}
     ports:
