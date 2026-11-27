@@ -9,6 +9,7 @@ from .validators import (
     validate_iranian_mobile,
 )
 
+
 class User(AbstractUser):
     ROLE_CHOICE_OWNER = "owner"
     ROLE_CHOICE_ADMIN = "admin"
@@ -132,7 +133,7 @@ class City(models.Model):
     def __str__(self):
         return f"{self.name}, {self.province.name}"
 
-
+MAX_ADDRESSES_PER_USER = 3
 class Address(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="addresses")
     city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="addresses")
