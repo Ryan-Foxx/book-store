@@ -4,10 +4,10 @@ from django.db import models
 from .managers import UserManager
 from .utils.paths import user_profile_avatar_upload_path
 from .validators import (
+    iran_postal_code_validator,
     normalize_ir_mobile,
     validate_iranian_mobile,
 )
-
 
 class User(AbstractUser):
     ROLE_CHOICE_OWNER = "owner"
@@ -131,3 +131,22 @@ class City(models.Model):
 
     def __str__(self):
         return f"{self.name}, {self.province.name}"
+
+
+class Address(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="addresses")
+    city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="addresses")
+    postal_code = models.CharField(max_length=10, validators=[iran_postal_code_validator])
+    address_line = models.CharField(max_length=500)
+    title = models.CharField(max_length=100, blank=True)
+    recipient_name = models.CharField(max_length=150, blank=True)
+    recipient_phone = models.CharField(max_length=15, validators=[validate_iranian_mobile], blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "address"
+        verbose_name_plural = "addresses"
+
+    def __str__(self):
+        return self.title or f"{self.user} — {self.city}"
