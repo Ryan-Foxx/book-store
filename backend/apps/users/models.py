@@ -3,8 +3,10 @@ from django.db import models
 
 from .managers import UserManager
 from .utils.paths import user_profile_avatar_upload_path
-from .validators import normalize_ir_mobile, validate_iranian_mobile
-
+from .validators import (
+    normalize_ir_mobile,
+    validate_iranian_mobile,
+)
 
 class User(AbstractUser):
     ROLE_CHOICE_OWNER = "owner"
@@ -100,3 +102,16 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f"{self.user} Profile"
+
+
+class Province(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "province"
+        verbose_name_plural = "provinces"
+
+    def __str__(self):
+        return self.name
