@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-from .models import Province, User, UserProfile
+from .models import City, Province, User, UserProfile
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
@@ -104,4 +104,29 @@ class ProvinceAdmin(admin.ModelAdmin):
 
     list_per_page = 10
     search_fields = ("name",)
+    ordering = ("-created_at",)
+
+
+@admin.register(City)
+class CityAdmin(admin.ModelAdmin):
+    model = City
+
+    list_display = (
+        "id",
+        "province",
+        "name",
+        "created_at",
+        "modified_at",
+    )
+
+    list_filter = (
+        "created_at",
+        "modified_at",
+    )
+
+    list_per_page = 10
+    search_fields = (
+        "province__name",
+        "name",
+    )
     ordering = ("-created_at",)
