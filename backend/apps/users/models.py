@@ -8,6 +8,7 @@ from .validators import (
     validate_iranian_mobile,
 )
 
+
 class User(AbstractUser):
     ROLE_CHOICE_OWNER = "owner"
     ROLE_CHOICE_ADMIN = "admin"
@@ -115,3 +116,18 @@ class Province(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class City(models.Model):
+    province = models.ForeignKey(Province, on_delete=models.PROTECT, related_name="cities")
+    name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["province", "name"], name="unique_users_city_province_name")]
+        verbose_name = "city"
+        verbose_name_plural = "cities"
+
+    def __str__(self):
+        return f"{self.name}, {self.province.name}"
