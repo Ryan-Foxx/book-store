@@ -1,6 +1,7 @@
 import pytest
-from apps.users.api.v1.serializers.user_profile_serializers import UserProfileSerializer
-
+from apps.users.api.v1.public.serializers.user_profile_serializers import (
+    UserProfileSerializer,
+)
 
 @pytest.mark.django_db
 class TestUserProfileSerializer:

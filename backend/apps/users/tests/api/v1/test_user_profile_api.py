@@ -10,7 +10,7 @@ class TestUserProfileAPI:
     @pytest.fixture(autouse=True)
     def setup_url(self):
         # Reverse resolve the profile endpoint route (/api/v1/auth/profile/me/)
-        self.profile_url = reverse("user-profile")
+        self.profile_url = reverse("public-user-profile")
 
     def test_get_user_profile_successful(self, api_client, customer_user):
         # Authenticate client as customer_user (profile is auto-created by post_save signal)
