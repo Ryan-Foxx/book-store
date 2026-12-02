@@ -1,4 +1,4 @@
-from apps.users.api.v1.serializers.address_serializers import (
+from apps.users.api.v1.public.serializers.address_serializers import (
     AddressBaseSerializer,
     AddressDetialSerializer,
     AddressListSerializer,

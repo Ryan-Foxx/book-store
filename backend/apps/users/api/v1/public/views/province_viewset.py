@@ -1,4 +1,4 @@
-from apps.users.api.v1.serializers.province_serializers import (
+from apps.users.api.v1.public.serializers.province_serializers import (
     CityListSerializer,
     ProvinceListSerializer,
 )
