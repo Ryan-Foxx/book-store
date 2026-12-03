@@ -8,4 +8,5 @@ urlpatterns = [
 
     # Admin Routes
     path("admin/", include("apps.books.api.v1.admin.urls")),
+    path("admin/", include("apps.users.api.v1.admin.urls")),
 ]
