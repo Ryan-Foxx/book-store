@@ -9,6 +9,7 @@ from apps.users.selectors.province_selectors import (
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 
@@ -27,6 +28,8 @@ class ProvinceViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     - GET /api/v1/public/provinces/
     - GET /api/v1/public/provinces/{id}/cities/
     """
+
+    permission_classes = [IsAuthenticated]
 
     serializer_class = ProvinceListSerializer
     queryset = get_public_province_queryset()
