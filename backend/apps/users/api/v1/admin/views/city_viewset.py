@@ -12,9 +12,19 @@ from apps.users.selectors.city_selectors import (
     get_admin_city_list_queryset,
 )
 from core.permissions import IsOwner
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework.viewsets import ModelViewSet
 
 
+# Create your views here.
+@extend_schema_view(
+    list=extend_schema(summary="List all cities", tags=["Admin - Cities"]),
+    create=extend_schema(summary="Create a new city", tags=["Admin - Cities"]),
+    retrieve=extend_schema(summary="Retrieve city details", tags=["Admin - Cities"]),
+    update=extend_schema(summary="Update a city", tags=["Admin - Cities"]),
+    partial_update=extend_schema(summary="Partially update a city", tags=["Admin - Cities"]),
+    destroy=extend_schema(summary="Delete a city", tags=["Admin - Cities"]),
+)
 class CityViewSet(ModelViewSet):
     permission_classes = [IsOwner | IsAdmin]
     pagination_class = CityPagination
