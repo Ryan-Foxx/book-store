@@ -37,3 +37,37 @@ def get_public_address_base_queryset(user=None):
     if user is not None:
         queryset = queryset.filter(user=user)
     return queryset
+
+
+def get_admin_address_list_queryset():
+    return Address.objects.select_related("user", "city", "city__province").only(
+        "user__username",
+        "city__name",
+        "city__province__name",
+        "postal_code",
+        "address_line",
+        "title",
+        "recipient_name",
+        "recipient_phone",
+        "created_at",
+        "modified_at",
+    )
+
+
+def get_admin_address_detial_queryset():
+    return Address.objects.select_related("user", "city", "city__province").only(
+        "user__username",
+        "city__name",
+        "city__province__name",
+        "postal_code",
+        "address_line",
+        "title",
+        "recipient_name",
+        "recipient_phone",
+        "created_at",
+        "modified_at",
+    )
+
+
+def get_admin_address_base_queryset():
+    return Address.objects.all()
