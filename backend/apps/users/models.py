@@ -3,7 +3,11 @@ from django.db import models
 
 from .managers import UserManager
 from .utils.paths import user_profile_avatar_upload_path
-from .validators import normalize_ir_mobile, validate_iranian_mobile
+from .validators import (
+    iran_postal_code_validator,
+    normalize_ir_mobile,
+    validate_iranian_mobile,
+)
 
 
 class User(AbstractUser):
@@ -100,3 +104,50 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f"{self.user} Profile"
+
+
+class Province(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "province"
+        verbose_name_plural = "provinces"
+
+    def __str__(self):
+        return self.name
+
+
+class City(models.Model):
+    province = models.ForeignKey(Province, on_delete=models.PROTECT, related_name="cities")
+    name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["province", "name"], name="unique_users_city_province_name")]
+        verbose_name = "city"
+        verbose_name_plural = "cities"
+
+    def __str__(self):
+        return f"{self.name}, {self.province.name}"
+
+MAX_ADDRESSES_PER_USER = 3
+class Address(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="addresses")
+    city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="addresses")
+    postal_code = models.CharField(max_length=10, validators=[iran_postal_code_validator])
+    address_line = models.CharField(max_length=500)
+    title = models.CharField(max_length=100, blank=True)
+    recipient_name = models.CharField(max_length=150, blank=True)
+    recipient_phone = models.CharField(max_length=15, validators=[validate_iranian_mobile], blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "address"
+        verbose_name_plural = "addresses"
+
+    def __str__(self):
+        return self.title or f"{self.user} — {self.city}"
