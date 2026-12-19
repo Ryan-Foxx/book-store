@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'core.apps.CoreConfig',
     'apps.users.apps.UsersConfig',
     'apps.books.apps.BooksConfig',
+    'apps.carts.apps.CartsConfig',
 
     # Third Party Packages
     'corsheaders',
