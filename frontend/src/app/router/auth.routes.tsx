@@ -4,6 +4,7 @@ import SignUpPage from "@/pages/auth-pages/SignUpPage";
 import SignInPage from "@/pages/auth-pages/SignInPage";
 import ChangePasswordPage from "@/pages/auth-pages/ChangePasswordPage";
 import ChangeUsernamePage from "@/pages/auth-pages/ChangeUsernamePage";
+import ForgotPasswordPage from "@/pages/auth-pages/ForgotPasswordPage";
 
 export const authRoutes: RouteObject[] = [
     {
@@ -25,5 +26,9 @@ export const authRoutes: RouteObject[] = [
     {
         path: "change-username",
         Component: ChangeUsernamePage,
+    },
+    {
+        path: "forgot-password",
+        Component: ForgotPasswordPage,
     },
 ];
