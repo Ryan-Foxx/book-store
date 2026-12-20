@@ -6,6 +6,7 @@ import ChangePasswordPage from "@/pages/auth-pages/ChangePasswordPage";
 import ChangeUsernamePage from "@/pages/auth-pages/ChangeUsernamePage";
 import ForgotPasswordPage from "@/pages/auth-pages/ForgotPasswordPage";
 import PasswordResetConfirmPage from "@/pages/auth-pages/PasswordResetConfirmPage";
+import ResetUsernamePage from "@/pages/auth-pages/ResetUsernamePage";
 
 export const authRoutes: RouteObject[] = [
     {
@@ -35,5 +36,9 @@ export const authRoutes: RouteObject[] = [
     {
         path: "reset-password-confirm",
         Component: PasswordResetConfirmPage,
+    },
+    {
+        path: "reset-username",
+        Component: ResetUsernamePage,
     },
 ];
