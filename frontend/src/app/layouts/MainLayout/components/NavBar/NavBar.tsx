@@ -19,7 +19,7 @@ type NavLinkItem = {
 const NAV_LINKS: readonly NavLinkItem[] = [
     { id: 1, title: "خانه", address: "/" },
     { id: 2, title: "فروشگاه", address: "store" },
-    { id: 3, title: "دسته بندی", address: "category" },
+    { id: 3, title: "دسته بندی", address: "categories" },
     { id: 4, title: "درباره‌ما", address: "about-us" },
     { id: 5, title: "تماس باما", address: "contact-us" },
 ];

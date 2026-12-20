@@ -195,7 +195,7 @@ function CategoryCard({ category }: CategoryCardProps) {
 
     return (
         <Link
-            to={`/store?category=${category.slug}`}
+            to={`/store?categories=${category.slug}`}
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-md"
         >
             {/* Background Image Layer with Opacity */}

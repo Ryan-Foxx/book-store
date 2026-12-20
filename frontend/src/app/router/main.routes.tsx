@@ -16,7 +16,7 @@ export const mainRoutes: RouteObject[] = [
         Component: StorePage,
     },
     {
-        path: "category",
+        path: "categories",
         Component: CategoryPage,
     },
     {
