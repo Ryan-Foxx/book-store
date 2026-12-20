@@ -216,7 +216,7 @@ function SignUpPage() {
                 <div className="font-IRANYekanXMedium mt-6 border-t border-slate-100 pt-6 text-center text-xs text-slate-500 sm:text-sm">
                     <span>حساب کاربری دارید؟ </span>
                     <Link
-                        to="/login"
+                        to="/auth/login"
                         className="font-semibold text-amber-600 transition-colors hover:text-amber-700"
                     >
                         وارد شوید

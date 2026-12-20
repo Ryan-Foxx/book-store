@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from "react-router-dom";
 
 import SignUpPage from "@/pages/auth-pages/SignUpPage";
+import SignInPage from "@/pages/auth-pages/SignInPage";
 
 export const authRoutes: RouteObject[] = [
     {
@@ -10,5 +11,9 @@ export const authRoutes: RouteObject[] = [
     {
         path: "register",
         Component: SignUpPage,
+    },
+    {
+        path: "login",
+        Component: SignInPage,
     },
 ];
