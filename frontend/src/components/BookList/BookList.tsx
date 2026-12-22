@@ -51,7 +51,7 @@ function BookCard({ book }: BookCardProps) {
                     title={book.title}
                 >
                     <Link
-                        to={`books/${book.id}`}
+                        to={`/books/${book.id}`}
                         className="rounded-sm transition-colors duration-200 hover:text-orange-600 focus:ring-1 focus:ring-orange-400 focus:outline-none"
                     >
                         {book.title}
