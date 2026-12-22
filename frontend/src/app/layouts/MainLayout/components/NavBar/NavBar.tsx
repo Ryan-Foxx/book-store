@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import bookLogo from "@/assets/images/book-logo.png";
 
 import {
     HiOutlineChevronDown,
@@ -8,7 +9,6 @@ import {
     HiOutlineUser,
     HiOutlineX,
 } from "react-icons/hi";
-import bookLogo from "@/assets/images/book-logo.png";
 
 type NavLinkItem = {
     readonly id: number;
@@ -19,7 +19,7 @@ type NavLinkItem = {
 const NAV_LINKS: readonly NavLinkItem[] = [
     { id: 1, title: "خانه", address: "/" },
     { id: 2, title: "فروشگاه", address: "store" },
-    { id: 3, title: "دسته بندی", address: "category" },
+    { id: 3, title: "دسته بندی", address: "categories" },
     { id: 4, title: "درباره‌ما", address: "about-us" },
     { id: 5, title: "تماس باما", address: "contact-us" },
 ];
@@ -134,16 +134,18 @@ function NavUserAuth({ isLogin, onToggleLogin }: NavUserAuthProps) {
 
     if (!isLogin) {
         return (
-            <button
-                type="button"
-                onClick={onToggleLogin}
-                className="flex cursor-pointer items-center gap-x-1.5 rounded-lg bg-orange-500 px-2.5 py-2 text-white transition-colors hover:bg-orange-600 sm:px-4 sm:py-2.5"
-            >
-                <HiOutlineUser className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-                <span className="font-IRANYekanXRegular hidden text-xs sm:inline sm:text-sm">
-                    ورود / ثبت نام
-                </span>
-            </button>
+            <Link to={"auth/register"}>
+                <button
+                    type="button"
+                    onClick={onToggleLogin}
+                    className="flex cursor-pointer items-center gap-x-1.5 rounded-lg bg-orange-500 px-2.5 py-2 text-white transition-colors hover:bg-orange-600 sm:px-4 sm:py-2.5"
+                >
+                    <HiOutlineUser className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                    <span className="font-IRANYekanXRegular hidden text-xs sm:inline sm:text-sm">
+                        ورود / ثبت نام
+                    </span>
+                </button>
+            </Link>
         );
     }
 

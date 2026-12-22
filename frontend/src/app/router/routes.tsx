@@ -1,4 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { authRoutes } from "./auth.routes";
 import { mainRoutes } from "./main.routes";
 
 import MainLayout from "@/app/layouts/MainLayout";
@@ -9,6 +10,10 @@ const router = createBrowserRouter([
         path: "/",
         Component: MainLayout,
         children: mainRoutes,
+    },
+    {
+        path: "/auth",
+        children: authRoutes,
     },
     {
         path: "*",

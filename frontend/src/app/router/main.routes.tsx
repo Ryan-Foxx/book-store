@@ -5,6 +5,7 @@ import StorePage from "@/pages/main-pages/StorePage";
 import CategoryPage from "@/pages/main-pages/CategoryPage";
 import AboutUsPage from "@/pages/main-pages/AboutUsPage";
 import ContactUsPage from "@/pages/main-pages/ContactUsPage";
+import BookDetailPage from "@/pages/main-pages/BookDetailPage";
 
 export const mainRoutes: RouteObject[] = [
     {
@@ -16,7 +17,11 @@ export const mainRoutes: RouteObject[] = [
         Component: StorePage,
     },
     {
-        path: "category",
+        path: "books/:id",
+        Component: BookDetailPage,
+    },
+    {
+        path: "categories",
         Component: CategoryPage,
     },
     {
