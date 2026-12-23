@@ -2,6 +2,7 @@ from apps.books.utils.paths import (
     author_avatar_upload_path,
     book_avatar_upload_path,
     book_detail_image_upload_path,
+    category_avatar_upload_path,
     publisher_avatar_upload_path,
     translator_avatar_upload_path,
 )
@@ -59,6 +60,7 @@ class Publisher(models.Model):
 
 class Category(models.Model):
     title = models.CharField(max_length=50, unique=True)
+    avatar = models.ImageField(upload_to=category_avatar_upload_path, null=True, blank=True)
     description = models.CharField(max_length=500, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     modified_at = models.DateTimeField(auto_now=True)
