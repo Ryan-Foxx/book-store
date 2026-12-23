@@ -134,6 +134,7 @@ def category_factory(db):
 
         defaults = {
             "title": f"Category {index}",
+            "avatar": None,
             "description": f"Description for category {index}",
         }
         defaults.update(kwargs)

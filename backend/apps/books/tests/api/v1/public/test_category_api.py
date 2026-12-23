@@ -34,7 +34,7 @@ class TestCategoryListApi:
 
         assert response.status_code == status.HTTP_200_OK
         assert results[0]["id"] == category.id
-        assert set(results[0].keys()) == {"id", "title"}
+        assert set(results[0].keys()) == {"id", "title", "avatar", "books_count"}
         assert results[0]["title"] == "Management"
 
     def test_get_category_list_ordered_by_created_at_desc(self, api_client, category_factory, public_category_list_url):
@@ -226,7 +226,7 @@ class TestCategoryDetailApi:
         response = api_client.get(public_category_detail_url(category.pk))
 
         assert response.status_code == status.HTTP_200_OK
-        assert set(response.data.keys()) == {"id", "title", "description"}
+        assert set(response.data.keys()) == {"id", "title", "avatar", "description", "books_count"}
         assert response.data["title"] == "Management"
 
     def test_get_category_detail_not_found(self, api_client, public_category_detail_url):
